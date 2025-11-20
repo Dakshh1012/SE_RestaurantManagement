@@ -27,6 +27,16 @@ with app.app_context():
     db.create_all()  # Creates tables for all the models
     db.session.query(Order).delete()  # Delete all rows from the Order table
     db.session.commit()  # Commit the changes
+    
+    # Initialize default restaurant details if not exists
+    if RestaurantDetail.query.first() is None:
+        default_restaurant = RestaurantDetail(
+            name="My Restaurant",
+            location="123 Main Street",
+            contact="+1-800-RESTAURANT"
+        )
+        db.session.add(default_restaurant)
+        db.session.commit()
 
 # Import routes (Blueprints)
 from routes import customers, staff, admin
